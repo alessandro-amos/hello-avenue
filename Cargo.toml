@@ -1,0 +1,24 @@
+[package]
+name = "hello_avenue"
+version = "0.1.0"
+edition = "2024"
+publish = false
+# The registry publishes a code mod only with an OSI license and a public https:// source repository.
+license = "MIT"
+repository = "https://github.com/alessandro-amos/hello-avenue"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mod-api = { git = "https://github.com/avenue-4/mod-api", tag = "v0.1.0" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# A mod is its own workspace: it builds without the game's.
+[workspace]
